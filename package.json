@@ -1,6 +1,6 @@
 {
   "name": "orakis",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Les aventures d’Orakis : un jeu d’enquête dans l’Égypte de Toutânkhamon",
   "private": true,
   "type": "module",

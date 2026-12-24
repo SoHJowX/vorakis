@@ -1,7 +1,10 @@
+import { attendreUnClic, creer } from '../outils/dom.js';
+import { attendre } from '../outils/divers.js';
 import { faireEntrer, faireFace, faireSortir, viderLaScene } from '../moteur/acteurs.js';
+import { apprendre } from '../moteur/carnet.js';
 import { dire } from '../moteur/dialogue.js';
-import { regarderDePres } from '../moteur/gros-plan.js';
-import { choisir } from '../moteur/panneau.js';
+import { creerDessin, ouvrirGrosPlan } from '../moteur/gros-plan.js';
+import { afficher, choisir, creerTexte, prevenir } from '../moteur/panneau.js';
 import { partie } from '../moteur/partie.js';
 import { bruit } from '../moteur/son.js';
 import { or as textes } from '../textes/atelier.js';
@@ -17,7 +20,7 @@ export async function or() {
   faireEntrer('nakht', 'calme', { x: '50%' });
   await dire(textes.trouve, { x: '50%' });
   viderLaScene();
-  await trouverLeScarabee();
+  await souleverLeTissu();
 
   faireFace('nakht');
   await dire(textes.debut);
@@ -25,15 +28,28 @@ export async function or() {
   faireSortir('nakht');
   faireEntrer(INTERLOCUTEURS[partie.or], 'calme');
   await dire(textes.suites[partie.or]);
-  if (partie.or === 'cacher') bruit('tissu');
-
+  if (partie.or === 'cacher') {
+    bruit('tissu');
+    apprendre('scarabee');
+  }
+  prevenir(textes.souvenirs[partie.or], 'souvenir');
   viderLaScene();
-  faireFace('nakht');
-  await dire(textes.fin);
 }
 
-async function trouverLeScarabee() {
+async function souleverLeTissu() {
+  const tissu = creer('button', 'tissu');
+  tissu.setAttribute('aria-label', textes.soulever);
+  const grosPlan = ouvrirGrosPlan(creerDessin('or'), tissu);
+  afficher(creerTexte(textes.soulever));
+  tissu.addEventListener('pointermove', ({ buttons }) => buttons && tissu.click());
+  await attendreUnClic({ tissu });
+
+  bruit('tissu');
+  tissu.classList.add('souleve');
+  await attendre(420);
   bruit('or');
-  await regarderDePres('or', textes.scarabee);
+  afficher(creerTexte(textes.scarabee));
   gagnerCadeau('scarabee');
+  await attendre(1500);
+  grosPlan.remove();
 }

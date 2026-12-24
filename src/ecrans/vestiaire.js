@@ -20,7 +20,7 @@ import { creerVignette } from './vignette.js';
 export async function ouvrirVestiaire({ premiereFois = false } = {}) {
   const ecran = $('#vestiaire');
   const orakis = creerOrakisVivant();
-  const info = creer('p', 'note info');
+  const info = creer('p', 'note info', textes.conseil);
   const cases = Object.entries(RAYONS).flatMap(([rayon, articles]) =>
     articles.map((article) => ({ rayon, article, element: creerCase(rayon, article) })),
   );

@@ -3,7 +3,7 @@
 #panneau {
   position: relative;
   z-index: 5;
-  min-height: 38svh;
+  min-height: 35svh;
   padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
@@ -11,17 +11,35 @@
   justify-content: center;
   gap: 13px;
   text-align: center;
-  background: var(--nuit);
+  background: radial-gradient(120% 90% at 50% 0, #2b1640, transparent 70%), var(--nuit);
+  box-shadow: 0 -14px 34px rgba(12, 5, 18, 0.7);
 }
 
+/* Une frise de couleurs, comme au bord des peintures et des sarcophages égyptiens. */
 #panneau::before {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
   bottom: 100%;
-  height: 60px;
-  background: linear-gradient(transparent, var(--nuit));
+  height: 15px;
+  border: solid var(--encre);
+  border-width: 3px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--or) 0 7px,
+    var(--encre) 7px 10px,
+    #2b69d4 10px 27px,
+    var(--encre) 27px 30px,
+    var(--or) 30px 37px,
+    var(--encre) 37px 40px,
+    #d63f2c 40px 57px,
+    var(--encre) 57px 60px,
+    var(--or) 60px 67px,
+    var(--encre) 67px 70px,
+    #0e9c9c 70px 87px,
+    var(--encre) 87px 90px
+  );
   pointer-events: none;
 }
 
@@ -196,6 +214,30 @@
   color: var(--encre);
 }
 
+.reponse.speciale {
+  border-color: var(--or);
+  background: #3b2712;
+}
+
+.reponse.speciale i {
+  background: var(--or);
+  color: var(--encre);
+}
+
+.reponse.choisie {
+  background: var(--violet);
+  border-color: var(--lilas);
+}
+
+.reponse.juste {
+  border-color: #7fd48f;
+  background: #1d4a2c;
+}
+
+.reponse.ratee {
+  opacity: 0.4;
+}
+
 .compact {
   gap: 7px;
 }
@@ -213,8 +255,9 @@
 }
 
 .jauge {
+  position: relative;
   width: min(520px, 88vw);
-  height: 10px;
+  height: 26px;
   border-radius: 9px;
   background: #3a2450;
   overflow: hidden;
@@ -223,34 +266,79 @@
 .jauge i {
   display: block;
   height: 100%;
-  background: var(--or);
+  background: #a8562a;
   transform-origin: 0 50%;
 }
 
-.fiche {
-  width: min(620px, 100%);
-  background: var(--nuit-claire);
-  border: 2px solid var(--or);
-  border-radius: 20px;
-  padding: 14px 18px 15px;
-  display: grid;
-  gap: 7px;
-  justify-items: center;
+.jauge b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border: solid var(--or);
+  border-width: 0 4px;
+  background: rgba(242, 194, 74, 0.24);
 }
 
-.fiche span {
+/* Le petit bouton qui passe ce qu’on a déjà lu. */
+.passer {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 2px solid var(--terne);
+  color: #cdb9e6;
+  font-weight: 400;
   font-size: 12px;
-  color: var(--lilas);
 }
 
-.fiche b {
-  color: var(--or);
-  font-size: clamp(16px, 4.5vw, 22px);
+.verdict {
+  font-size: clamp(20px, 5.6vw, 32px);
+  color: #ff8a78;
+  animation: zoom 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.verdict.gagne {
+  color: #8fe0a0;
+}
+
+.bouton.petit {
+  min-height: 42px;
+  padding: 8px 18px 6px;
+  font-size: 13px;
 }
 
 @keyframes appel {
   50% {
     scale: 1.05;
+  }
+}
+
+/* Les tout petits téléphones : on serre un peu pour garder la scène visible. */
+@media (max-height: 640px) and (max-aspect-ratio: 1/1) {
+  #panneau {
+    gap: 9px;
+    padding-top: 10px;
+  }
+
+  .reponses,
+  .compact {
+    gap: 5px;
+  }
+
+  .reponse {
+    min-height: 42px;
+    padding: 6px 10px 5px 8px;
+  }
+
+  .compact .reponse {
+    min-height: 34px;
+    padding: 3px 8px 2px 6px;
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+
+  .compact .reponse i {
+    width: 22px;
+    height: 22px;
   }
 }
 
@@ -279,11 +367,12 @@
   }
 
   #panneau::before {
-    height: 30px;
+    height: 11px;
   }
 
   .replique {
     font-size: 15px;
+    max-width: 44em;
   }
 
   .note {
@@ -309,11 +398,7 @@
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   }
 
-  .fiche {
-    padding: 8px 14px;
-  }
-
-  .fiche b {
-    font-size: 15px;
+  .passer {
+    min-height: 32px;
   }
 }

@@ -1,8 +1,9 @@
-import { $, attendreUnClic, creer } from '../outils/dom.js';
+import { $, creer } from '../outils/dom.js';
 import { faireFace, viderLaScene } from '../moteur/acteurs.js';
 import { apprendre } from '../moteur/carnet.js';
-import { dire } from '../moteur/dialogue.js';
-import { afficher, creerTexte } from '../moteur/panneau.js';
+import { dire, repondre } from '../moteur/dialogue.js';
+import { afficher, creerTexte, montrerDuDoigt } from '../moteur/panneau.js';
+import { partie } from '../moteur/partie.js';
 import { bruit } from '../moteur/son.js';
 import { chezLeScribe as textes } from '../textes/matin.js';
 
@@ -15,24 +16,26 @@ export async function chezLeScribe() {
 
   bruit('juste');
   await dire(textes.juste);
-  await apprendre('registre');
+  apprendre('registre');
+  partie.conseil = (await repondre(null, textes.conseils)).cle;
   await dire(textes.fin);
 }
 
 async function trouverLeMenteur() {
   for (let erreurs = 1; ; erreurs += 1) {
     viderLaScene();
-    const absent = await montrerLaListe();
+    const lignes = await montrerDeuxLignes();
     faireFace('scribe');
-    if (absent.menteur) return;
+    const innocent = lignes.find(({ contradiction }) => !contradiction);
+    if (!innocent) return;
 
     bruit('faux');
-    await dire(absent.erreur);
+    await dire(innocent.erreur);
     if (erreurs === ERREURS_AVANT_AIDE) await dire(textes.aide);
   }
 }
 
-async function montrerLaListe() {
+async function montrerDeuxLignes() {
   const liste = creer('div', 'liste-des-absents');
   const lignes = textes.absents.map(({ jour, nom, excuse }) => {
     const ligne = creer('button');
@@ -43,7 +46,7 @@ async function montrerLaListe() {
   $('#acteurs').append(liste);
   afficher(creerTexte(textes.consigne));
 
-  const rang = await attendreUnClic(lignes);
+  const rangs = await montrerDuDoigt(lignes, 2);
   liste.remove();
-  return textes.absents[rang];
+  return rangs.map((rang) => textes.absents[rang]);
 }

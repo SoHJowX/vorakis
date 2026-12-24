@@ -2,30 +2,46 @@ import { $, creer, relancerAnimation } from '../outils/dom.js';
 import { enquete } from '../textes/atelier.js';
 import { carnet as textes } from '../textes/interface.js';
 import { savoirs } from '../textes/savoirs.js';
-import { creerBouton, montrerFiche } from './panneau.js';
-import { partie } from './partie.js';
+import { memoire } from './memoire.js';
+import { creerBouton, prevenir } from './panneau.js';
+import { collectionner, partie } from './partie.js';
 import { bruit } from './son.js';
 
-/** Note une chose vraie sur l'Égypte : elle servira pour l'enquête sur le roi. */
-export async function apprendre(savoir) {
-  if (!partie.savoirs.includes(savoir)) partie.savoirs.push(savoir);
+/** Note une chose vraie sur l'Égypte. Elle servira le soir, puis pour l'enquête sur le roi. */
+export function apprendre(savoir) {
+  collectionner('savoirs', savoir);
+  if (partie.savoirs.includes(savoir)) return;
+  partie.savoirs.push(savoir);
   compter();
-  bruit('savoir', 0.7);
-  await montrerFiche(savoirs[savoir], textes.nouveau);
+  bruit('savoir', 0.6);
+  prevenir(savoirs[savoir].titre, 'appris');
 }
 
-/** Note un indice sur la mort de Nébi. Faux si le joueur l'avait déjà. */
-export function noterIndice(indice) {
-  if (partie.indices.includes(indice)) return false;
-  partie.indices.push(indice);
-  compter();
-  return true;
+/** Combien de choses le joueur sait sur l'Égypte, toutes parties confondues. */
+export function avancementDuCarnet() {
+  const connus = (memoire.savoirs ?? []).filter((savoir) => savoir in savoirs);
+  return `${connus.length} / ${Object.keys(savoirs).length}`;
+}
+
+/** Le texte de tout ce qu'on sait sur la mort de Nébi : les notes, l'aveu et l'indice du matin. */
+export function listerLesIndices() {
+  const { zones, aveu, indicesDuMatin } = enquete;
+  const indices = Object.entries(partie.notes).map(([zone, note]) => ({
+    cle: zone,
+    titre: zones[zone].nom,
+    texte: zones[zone].notes[note],
+    court: zones[zone].notes[note],
+  }));
+  if (partie.aveu) indices.push({ cle: 'aveu', ...aveu });
+  if (partie.etape !== 'chemin' && partie.chemin) {
+    indices.push({ cle: 'matin', ...indicesDuMatin[partie.chemin] });
+  }
+  return indices;
 }
 
 export function compter() {
-  const bouton = $('#bouton-carnet');
-  $('#bouton-carnet b').textContent = partie.savoirs.length + partie.indices.length;
-  relancerAnimation(bouton, 'nouveau');
+  $('#bouton-carnet b').textContent = partie.savoirs.length + listerLesIndices().length;
+  relancerAnimation($('#bouton-carnet'), 'nouveau');
 }
 
 export function creerEntree({ titre, texte }) {
@@ -49,23 +65,27 @@ function ouvrir() {
     fermer();
   });
 
+  const indices = listerLesIndices();
   bruit('page');
   carnet.replaceChildren(
     creer('h2', '', textes.titre),
-    ...creerRubrique(textes.indices, partie.indices, enquete.indices),
-    ...creerRubrique(textes.savoirs, partie.savoirs, savoirs),
+    creer('p', 'note', `${textes.collection} ${avancementDuCarnet()}`),
+    ...creerRubrique(textes.indices, indices),
+    ...creerRubrique(
+      textes.savoirs,
+      partie.savoirs.map((savoir) => savoirs[savoir]),
+    ),
     boutonFermer,
   );
-  if (!partie.indices.length && !partie.savoirs.length) {
+  if (!indices.length && !partie.savoirs.length) {
     boutonFermer.before(creer('p', 'note', textes.vide));
   }
   carnet.hidden = false;
   boutonFermer.focus({ preventScroll: true });
 }
 
-function creerRubrique(titre, cles, contenus) {
-  if (!cles.length) return [];
-  return [creer('h3', '', titre), ...cles.map((cle) => creerEntree(contenus[cle]))];
+function creerRubrique(titre, entrees) {
+  return entrees.length ? [creer('h3', '', titre), ...entrees.map(creerEntree)] : [];
 }
 
 function fermer() {

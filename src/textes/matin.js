@@ -2,11 +2,7 @@ import { baki, henout, nakht, orakis, scribe } from './repliques.js';
 
 export const arrivee = {
   annonce: { titre: 'THÈBES', sousTitre: '1323 AVANT J.-C.' },
-  debut: [
-    orakis('calme', 'ouf', 'Ouf. Toutânkhamon est encore vivant. J’ai quelques jours d’avance.'),
-    orakis('pense', 'hmm', 'Si je veux savoir de quoi il va mourir, il faut que je reste ici.'),
-    orakis('dit', 'drole', 'Mais je ne peux pas traîner dans la rue toute la journée. Il me faut un travail.'),
-  ],
+  debut: [orakis('calme', 'ouf', 'Ouf. Toutânkhamon est encore vivant. J’ai quelques jours d’avance.'), orakis('dit', 'drole', 'Pour savoir de quoi il va mourir, il faut que je reste ici. Donc il me faut un travail.')],
   question: 'À qui tu demandes du travail ?',
   chemins: {
     henout: { nom: 'La boulangère', detail: 'Elle a l’air débordée' },
@@ -18,45 +14,38 @@ export const arrivee = {
 export const chezHenout = {
   debut: [
     henout('dit', 'bonjour', 'Bonjour ! C’est pour du pain ?'),
-    orakis('dit', 'question', 'Non, je cherche du travail. Vous avez besoin d’aide ?'),
-    henout('dit', 'long', 'Oh oui ! Mon mari est malade, et j’ai encore dix pains à livrer ce matin.'),
-    orakis('dit', 'drole', 'Il a quoi, votre mari ?'),
+    orakis('dit', 'question', 'Non, je cherche du travail.'),
+    henout('dit', 'long', 'Ça tombe bien ! Mon mari est malade, et j’ai encore dix pains à livrer ce matin.'),
   ],
-  baki: [
-    baki('mal', 'mal', 'Mmmh…'),
-    henout('triste', 'triste', 'Mal aux dents. Ça fait dix jours qu’il ne mange que de la soupe.'),
-    orakis('pense', 'hmm', 'Et vous savez d’où ça vient ?'),
-    henout('triste', 'dit', 'Non. Ici, tout le monde a mal aux dents. Regarde, si tu veux. Tu verras peut-être quelque chose.'),
-  ],
-  consigne: 'Regarde de près : qu’est-ce qui abîme les dents ?',
+  baki: [baki('mal', 'mal', 'Mmmh…'), henout('triste', 'triste', 'Il a mal aux dents. Ici, tout le monde a mal aux dents. Regarde, toi : tu verras peut-être pourquoi.')],
+  consigne: 'Touche les quatre images',
+  suite: 'J’ai une idée',
   indices: {
-    grain: { titre: 'Le blé', texte: 'Il a séché dehors, par terre. Il y a du sable du désert dedans.' },
-    meule: { titre: 'La meule', texte: 'Ce sont deux pierres qu’on frotte pour écraser le blé. Elles s’usent, et la poudre de pierre tombe dans la farine.' },
-    dents: { titre: 'Les dents de Baki', texte: 'Elles sont toutes plates, comme si on les avait limées. En bas, sa gencive est très gonflée.' },
+    grain: { titre: 'Le blé', texte: 'Il a séché dehors, par terre. Il y a du sable du désert dedans.', bruit: 'grain' },
+    meule: { titre: 'La meule', texte: 'On écrase le blé entre deux pierres. Elles s’usent, et leur poudre tombe dans la farine.', bruit: 'pierre' },
+    dents: { titre: 'Les dents de Baki', texte: 'Elles sont toutes plates, comme si on les avait limées. En bas, la gencive est très gonflée.' },
     miel: { titre: 'Le miel', texte: 'Il n’y en a qu’un petit pot, presque plein.' },
   },
-  question: 'Alors, qu’est-ce qui abîme leurs dents ?',
-  causes: [
-    {
-      texte: 'Le miel',
-      erreur: henout('dit', 'rit', 'Le miel ? On n’en mange jamais, c’est beaucoup trop cher pour nous.'),
-    },
-    { texte: 'Le sable et la pierre', juste: true },
-    {
-      texte: 'La soupe',
-      erreur: henout('dit', 'dit', 'La soupe ? Il en mange seulement depuis qu’il a mal.'),
-    },
-  ],
+  question: 'Deux choses usent les dents de Baki. Montre-les.',
+  causes: ['grain', 'meule'],
+  erreurs: {
+    miel: henout('dit', 'rit', 'Le miel ? On n’en mange jamais, c’est beaucoup trop cher pour nous.'),
+    dents: henout('triste', 'dit', 'Ses dents, c’est ce qui est abîmé. Moi, je veux savoir ce qui les abîme.'),
+  },
   juste: [
-    orakis('montre', 'idee', 'C’est le pain. Il y a du sable dans le blé, et de la pierre dans la farine.'),
-    henout('dit', 'quoi', 'Dans mon pain ?'),
-    orakis('dit', 'non', 'Dans tous les pains, je pense. Chaque fois qu’on mâche, ça use un peu les dents.'),
-    henout('triste', 'triste', 'Ça fait trente ans que j’en mange…'),
+    henout('dit', 'quoi', 'Du sable et de la pierre ? Dans mon pain ?'),
+    orakis('dit', 'non', 'Dans tous les pains. Chaque fois qu’on mâche, ça use un peu les dents.'),
+    henout('triste', 'triste', 'Ça fait trente ans que j’en mange… Et pour Baki, je fais quoi ?'),
+  ],
+  /** Ce conseil revient le lendemain, quand on accuse Henout. */
+  conseils: [
+    { cle: 'soupe', texte: '« Donnez-lui de la soupe, et plus de pain. »', reponse: henout('dit', 'dit', 'De la soupe. D’accord. Je lui en fais une ce soir.') },
+    { cle: 'miel', texte: '« Mettez du miel sur sa gencive. »', reponse: henout('dit', 'dit', 'Du miel ? C’est cher… Mais les médecins font pareil. Je vais essayer.') },
+    { cle: 'dent', texte: '« Il faut arracher la dent. »', reponse: henout('dit', 'rit', 'L’arracher ? Ici, presque personne ne fait ça ! Je vais lui faire une tisane.') },
   ],
   fin: [
-    henout('dit', 'long', 'Tu es doué, toi. Je n’ai pas de quoi te payer, mais je connais quelqu’un qui embauche.'),
-    henout('dit', 'dit', 'Apporte ce pain à Nakht, l’embaumeur. Les gens ne restent jamais longtemps chez lui, alors il cherche toujours quelqu’un.'),
-    henout('calme', 'vite', 'Et si tu croises Nébi, le peintre, dis-lui qu’il me doit un pain ! Il est passé hier soir, il était pressé.'),
+    henout('dit', 'long', 'Tu es doué, toi. Apporte ce pain à Nakht, l’embaumeur. Il cherche quelqu’un.'),
+    henout('calme', 'vite', 'Et si tu croises Nébi, le peintre, dis-lui qu’il m’en doit un ! Il est passé hier soir, très pressé.'),
   ],
 };
 
@@ -64,50 +53,44 @@ export const chezLeScribe = {
   debut: [
     scribe('dit', 'dit', 'Attends deux minutes, je compte les absents.'),
     orakis('dit', 'question', 'Les absents de quoi ?'),
-    scribe('dit', 'long', 'Les ouvriers qui creusent les tombeaux des rois. Je note qui vient, qui ne vient pas, et pourquoi.'),
-    orakis('dit', 'drole', 'Et vous cherchez quelqu’un pour vous aider ?'),
-    scribe('dit', 'dit', 'Ça dépend. Tu es malin ?'),
-    scribe('dit', 'long', 'Regarde ma liste. Il y a un ouvrier qui m’a menti, et je n’arrive pas à trouver lequel.'),
+    scribe('dit', 'long', 'Des ouvriers qui creusent les tombeaux des rois. Je note qui ne vient pas, et pourquoi.'),
+    scribe('dit', 'dit', 'Justement, un de ces hommes m’a menti. Trouve lequel, et je t’aide à trouver du travail.'),
   ],
-  consigne: 'Quel ouvrier a menti ?',
+  consigne: 'Deux lignes ne vont pas ensemble. Lesquelles ?',
   absents: [
     {
       jour: 'Jour 2',
       nom: 'Penbouy',
       excuse: 'Il a mal aux yeux.',
-      erreur: scribe('dur', 'non', 'Non, lui, je l’ai vu. Il avait les yeux tout rouges, à cause de la poussière.'),
+      erreur: scribe('dur', 'non', 'Penbouy dit vrai. Il avait les yeux tout rouges, à cause de la poussière.'),
     },
-    { jour: 'Jour 4', nom: 'Néfer', excuse: 'Il enterre son frère Hay.', menteur: true },
+    { jour: 'Jour 4', nom: 'Néfer', excuse: 'Il enterre son frère Hay.', contradiction: true },
     {
       jour: 'Jour 5',
       nom: 'Khâ',
       excuse: 'Un scorpion l’a piqué.',
-      erreur: scribe('dur', 'non', 'Non, j’ai vu sa jambe, elle était énorme. Il y a des scorpions partout, dans la vallée.'),
+      erreur: scribe('dur', 'non', 'Khâ dit vrai. J’ai vu sa jambe, elle était énorme. Il y a des scorpions partout, dans la vallée.'),
     },
-    {
-      jour: 'Jour 7',
-      nom: 'Hay',
-      excuse: 'Il fabrique de la bière.',
-      erreur: scribe('dur', 'non', 'Faire de la bière, ici, c’est une vraie raison. Tout le monde en boit, même les enfants.'),
-    },
+    { jour: 'Jour 7', nom: 'Hay', excuse: 'Il fabrique de la bière.', contradiction: true },
     {
       jour: 'Jour 9',
       nom: 'Séba',
       excuse: 'Un scorpion l’a piqué.',
-      erreur: scribe('dur', 'non', 'Non, c’est vrai. C’est le deuxième piqué ce mois-ci.'),
+      erreur: scribe('dur', 'non', 'Séba dit vrai. C’est le deuxième piqué ce mois-ci.'),
     },
   ],
-  aide: orakis('pense', 'hmm', 'Hay… Ce nom est écrit deux fois.'),
+  aide: orakis('pense', 'hmm', 'Il y a un prénom qui est écrit deux fois…'),
   juste: [
-    orakis('montre', 'idee', 'C’est Néfer. Le jour 4, il dit qu’il enterre son frère Hay.'),
-    orakis('dit', 'passe', 'Mais le jour 7, Hay fabrique de la bière.'),
-    scribe('dur', 'quoi', 'Donc Hay n’est pas mort.'),
+    scribe('dur', 'quoi', 'Hay fabriquait de la bière le jour 7 ? Alors il n’était pas mort le jour 4.'),
     orakis('dit', 'non', 'Non. Néfer voulait juste un jour de repos.'),
-    scribe('dur', 'long', 'Et moi qui l’ai pris dans mes bras pour le consoler…'),
+    scribe('dur', 'long', 'Et moi qui l’ai pris dans mes bras pour le consoler… Je l’écris, qu’il a menti ?'),
+  ],
+  conseils: [
+    { cle: 'ecrire', texte: '« Oui. C’est la vérité. »', reponse: scribe('dur', 'dit', 'C’est la vérité. Il va perdre une semaine de grain.') },
+    { cle: 'taire', texte: '« Non. Tout le monde a besoin de repos. »', reponse: scribe('calme', 'ah', 'Bon. J’écris « malade ». Mais une seule fois.') },
   ],
   fin: [
-    scribe('dit', 'ah', 'Merci, tu m’as bien aidé ! Je n’ai pas de place pour toi, mais Nakht, l’embaumeur, cherche quelqu’un.'),
-    scribe('dit', 'dit', 'Va le voir, et dis-lui que tu viens de ma part.'),
+    scribe('dit', 'dit', 'Va voir Nakht, l’embaumeur, et dis-lui que je t’envoie. Il cherche quelqu’un.'),
     scribe('calme', 'long', 'Et si tu croises Nébi, le peintre, dis-lui de passer me voir. Il n’est jamais absent, et ce matin il n’est pas venu.'),
   ],
 };
@@ -116,25 +99,17 @@ export const chezNakht = {
   debut: [
     nakht('dit', 'court', 'Tu veux quelque chose ?'),
     orakis('dit', 'question', 'Oui, je cherche du travail.'),
-    nakht('calme', 'hein', 'Et tu viens me voir, moi ? D’habitude, les gens font un détour pour m’éviter.'),
-    orakis('dit', 'drole', 'Pourquoi ?'),
-    nakht('dit', 'long', 'Je suis embaumeur. Je travaille avec des morts toute la journée, alors je sens mauvais.'),
+    nakht('calme', 'hein', 'Et tu viens me voir, moi ? Je travaille avec des morts. D’habitude, les gens font un détour, à cause de l’odeur.'),
     orakis('calme', 'non', 'Moi, je n’ai pas de nez.'),
     nakht('rit', 'rire', 'Alors ça, c’est parfait ! Viens, on va faire un essai.'),
   ],
-  essai: [
-    nakht('dit', 'explique', 'J’ai reçu trois morts cette semaine. Le premier s’est fait mordre par un serpent, le deuxième est tombé d’un toit, et le troisième a bu de l’eau sale.'),
-    nakht('dit', 'dit', 'Regarde-les bien, et dis-moi qui est qui.'),
-  ],
-  corps: { serpent: 'Le mollet', chute: 'Le bras', eau: 'Le ventre' },
-  serpent: {
-    question: 'Lequel s’est fait mordre par un serpent ?',
-    erreur: nakht('dur', 'non', 'Non. Un serpent, ça mord. Cherche la trace de ses dents.'),
-    juste: nakht('dit', 'oui', 'Oui. Un serpent a deux crochets, alors il laisse deux trous. Retiens bien ça.'),
+  corps: { serpent: 'Le premier', chute: 'Le deuxième', eau: 'Le troisième' },
+  questions: {
+    serpent: 'Trois morts. Lequel s’est fait mordre par un serpent ?',
+    chute: 'Lequel est tombé d’un toit ?',
+    eau: 'Lequel a bu de l’eau sale ?',
   },
-  chute: {
-    question: 'Lequel est tombé d’un toit ?',
-    erreur: nakht('dur', 'non', 'Non. Quand on tombe, on se casse quelque chose. Cherche un os cassé.'),
-    juste: [nakht('dit', 'oui', 'Oui, son bras est cassé. Et le dernier a le ventre tout gonflé : c’est l’eau.'), nakht('dit', 'content', 'Tu regardes bien. Beaucoup de gens ferment les yeux.')],
-  },
+  reponses: { serpent: 'Serpent', chute: 'Chute', eau: 'Eau sale' },
+  erreur: nakht('dur', 'non', 'Il y en a deux que tu as mélangés. Un serpent mord, une chute casse, l’eau sale gonfle le ventre. Recommence.'),
+  juste: [nakht('dit', 'oui', 'Tout est juste. Un serpent a deux crochets, alors il laisse deux trous. Retiens bien ça.'), nakht('dit', 'content', 'Tu regardes bien. Beaucoup de gens ferment les yeux.')],
 };

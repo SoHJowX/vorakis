@@ -17,6 +17,7 @@ let sortie = null;
 
 /* La musique passe par un filtre : étouffée pendant qu'on discute, claire pendant l'action. */
 let filtre = null;
+let morceau = null;
 let volumeMusique = null;
 let musiqueLancee = false;
 let volumeVoulu = 0;
@@ -26,6 +27,7 @@ let coupe = Boolean(memoire.muet);
 
 /** Télécharge tous les sons en avance. */
 export function prechargerLesSons() {
+  if (telechargements.size || contexte) return;
   for (const fichier of FICHIERS) telechargements.set(fichier, telecharger(fichier));
 }
 
@@ -47,6 +49,7 @@ export function ouvrirLeSon() {
 export const sonOuvert = () => contexte !== null;
 
 async function brancherLeSon() {
+  prechargerLesSons();
   try {
     contexte = new AudioContext();
   } catch {
@@ -111,28 +114,30 @@ export function voix(qui, nom) {
 
 /**
  * Change le volume et la clarté de la musique, qui tourne en boucle sans jamais s'arrêter.
- * @param {{ volume: number, clarte: number, transition?: number }} reglage
- *   clarte : fréquence du filtre en hertz ; transition : durée en secondes
+ * @param {{ volume: number, clarte: number, tempo?: number, transition?: number }} reglage
+ *   clarte : fréquence du filtre en hertz ; tempo : 1 pour la vitesse normale ;
+ *   transition : durée en secondes
  */
 export function reglerMusique(reglage) {
   reglageEnAttente = reglage;
   if (!sons.has(MUSIQUE)) return;
   if (!musiqueLancee) lancerMusique();
 
-  const { volume, clarte, transition = 1.2 } = reglage;
+  const { volume, clarte, tempo = 1, transition = 1.2 } = reglage;
   const maintenant = contexte.currentTime;
   volumeVoulu = volume;
   volumeMusique.gain.cancelScheduledValues(maintenant);
   volumeMusique.gain.setTargetAtTime(volume, maintenant, transition / 3);
   filtre.frequency.setTargetAtTime(clarte, maintenant, transition / 3);
+  morceau.playbackRate.setTargetAtTime(tempo, maintenant, transition / 3);
 }
 
 function lancerMusique() {
-  const source = contexte.createBufferSource();
-  source.buffer = sons.get(MUSIQUE);
-  source.loop = true;
-  source.connect(filtre);
-  source.start();
+  morceau = contexte.createBufferSource();
+  morceau.buffer = sons.get(MUSIQUE);
+  morceau.loop = true;
+  morceau.connect(filtre);
+  morceau.start();
   musiqueLancee = true;
 }
 

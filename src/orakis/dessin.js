@@ -74,6 +74,28 @@ export function dessinerOrakis(toile, pose, numero) {
   return true;
 }
 
+/**
+ * Les huit images d'une pose, déjà dessinées à la bonne taille. La course s'en sert soixante fois
+ * par seconde : redessiner les tracés à chaque fois serait trop lent sur un téléphone.
+ */
+export async function preparerLesImages(pose, hauteur) {
+  await chargerPose(pose);
+  const largeur = Math.round((hauteur * 640) / 760);
+  return dessins.get(pose).images.map((image) => {
+    const toile = document.createElement('canvas');
+    toile.width = largeur;
+    toile.height = hauteur;
+    toile.getContext('2d').drawImage(image, 0, 0, largeur, hauteur);
+    return toile;
+  });
+}
+
+/** Une seule image d'Orakis, pour la dessiner ailleurs que dans la partie. */
+export async function imageDOrakis(pose) {
+  await chargerPose(pose);
+  return dessins.get(pose).images[IMAGES_ARRIVEE];
+}
+
 async function peindrePose(pose, lookChoisi) {
   if (!poses.has(pose)) poses.set(pose, lireJson(pose));
   const [{ traces, images }, garderobe] = await Promise.all([

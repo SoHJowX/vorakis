@@ -16,7 +16,6 @@ installer();
 await demarrer();
 
 function installer() {
-  prechargerLesSons();
   installerLesDecors();
   installerLeCarnet();
   animerLesActeurs();
@@ -26,11 +25,11 @@ function installer() {
 }
 
 async function demarrer() {
-  chargerPose('calme');
   if (!memoire.intro) {
-    await jouerFilm('intro', intro, { sansSon: true });
+    await jouerFilm(intro, { sansSon: true });
     garder('intro', true);
   }
+  prechargerLesSons();
   await chargerPose('calme');
 
   let reprise = await ouvrirAccueil();

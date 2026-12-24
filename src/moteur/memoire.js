@@ -1,4 +1,4 @@
-import { convertir } from './anciennes-sauvegardes.js';
+import { reparer } from './sauvegarde.js';
 
 const CLE = 'orakis';
 
@@ -7,7 +7,7 @@ export const memoire = lire();
 
 function lire() {
   try {
-    return convertir(JSON.parse(localStorage.getItem(CLE)) ?? {});
+    return reparer(JSON.parse(localStorage.getItem(CLE)));
   } catch {
     return {}; // stockage refusé ou sauvegarde illisible : on repart de zéro
   }

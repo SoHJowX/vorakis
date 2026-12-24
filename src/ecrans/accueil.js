@@ -8,6 +8,7 @@ import { intro } from '../textes/films.js';
 import { accueil as textes } from '../textes/interface.js';
 import { creerBoutonSon } from './bouton-son.js';
 import { ouvrirMentions } from './mentions.js';
+import { dejaJoueAujourdhui, ouvrirLeMortDuJour } from './mort-du-jour.js';
 import { ouvrirVestiaire } from './vestiaire.js';
 import { creerPoussiere, creerVille, suivreLaTaille } from './ville.js';
 
@@ -29,6 +30,11 @@ export async function ouvrirAccueil() {
 
   boutons.intro.addEventListener('click', revoirIntro);
   boutons.mentions.addEventListener('click', ouvrirMentions);
+  boutons.mortDuJour.addEventListener('click', async () => {
+    await ouvrirLeSon();
+    await ouvrirLeMortDuJour();
+    boutons.mortDuJour.classList.toggle('nouveau', !dejaJoueAujourdhui());
+  });
   boutons.vestiaire.addEventListener('click', async () => {
     await ouvrirLeSon();
     bruit('clic');
@@ -101,12 +107,14 @@ function creerHeros() {
 function creerMenu() {
   const boutons = {
     jouer: creerBouton(memoire.partie ? textes.reprendre : textes.jouer, 'geant'),
+    mortDuJour: creer('button', 'mort-du-jour', textes.mortDuJour),
     vestiaire: creer('button', 'petit-bouton', textes.vestiaire),
     intro: creer('button', 'petit-bouton', textes.revoirIntro),
     recommencer: creer('button', 'petit-bouton', textes.recommencer),
     mentions: creer('button', 'lien-mentions', textes.mentions),
   };
   boutons.recommencer.hidden = !memoire.partie;
+  boutons.mortDuJour.classList.toggle('nouveau', !dejaJoueAujourdhui());
 
   const petitsBoutons = creer('div', 'petits-boutons');
   petitsBoutons.append(boutons.vestiaire, boutons.intro, boutons.recommencer);
@@ -116,6 +124,7 @@ function creerMenu() {
   menu.append(
     creer('p', 'mission', textes.mission),
     boutons.jouer,
+    boutons.mortDuJour,
     petitsBoutons,
     jours,
     boutons.mentions,
@@ -145,6 +154,6 @@ async function revoirIntro() {
   await ouvrirLeSon();
   bruit('clic');
   reglerMusique({ volume: 0, clarte: 900, transition: 0.3 }); // le film a sa propre musique
-  await jouerFilm('intro', intro);
+  await jouerFilm(intro);
   reglerMusique({ ...MUSIQUE, transition: 1.5 });
 }

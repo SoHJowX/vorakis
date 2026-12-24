@@ -71,7 +71,8 @@ class Acteur {
 
   animer(maintenant) {
     if (maintenant > this.finDeLaPhrase) this.seTaire();
-    this.dessiner(maintenant - this.debutDeLaPose);
+    // une pose prise à l'instant commence juste après maintenant : jamais de temps négatif
+    this.dessiner(Math.max(0, maintenant - this.debutDeLaPose));
   }
 }
 

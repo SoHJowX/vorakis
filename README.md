@@ -19,15 +19,16 @@ Le jeu tourne ensuite sur http://127.0.0.1:8080. Ouvrir `index.html` d’un doub
 
 ## Où trouver quoi
 
-| Dossier       | Contenu                                                                        |
-| ------------- | ------------------------------------------------------------------------------ |
-| `src/textes/` | Tous les textes : dialogues, boutons, sous-titres, sources                     |
-| `src/jour1/`  | Le déroulé du jour 1, une étape par fichier, dans l’ordre donné par `index.js` |
-| `src/moteur/` | Ce qui servira à tous les jours : son, décors, personnages, dialogues, films   |
-| `src/orakis/` | Le personnage : son look, son dessin, ses animations                           |
-| `src/ecrans/` | L’accueil, le vestiaire et l’écran de fin                                      |
-| `styles/`     | Une feuille de style par partie de l’écran                                     |
-| `assets/`     | Images, sons, voix, films et polices                                           |
+| Dossier             | Contenu                                                                        |
+| ------------------- | ------------------------------------------------------------------------------ |
+| `src/textes/`       | Tous les textes : dialogues, boutons, sous-titres, morts du jour, sources      |
+| `src/jour1/`        | Le déroulé du jour 1, une étape par fichier, dans l’ordre donné par `index.js` |
+| `src/jour1/course/` | La course : ses règles d’un côté, son dessin de l’autre                        |
+| `src/moteur/`       | Ce qui servira à tous les jours : son, décors, personnages, dialogues, films   |
+| `src/orakis/`       | Le personnage : son look, son dessin, ses animations                           |
+| `src/ecrans/`       | L’accueil, le vestiaire, le mort du jour, l’écran de fin et le partage         |
+| `styles/`           | Une feuille de style par partie de l’écran                                     |
+| `assets/`           | Images, sons, voix, films et polices                                           |
 
 ## Changer un dialogue
 
@@ -42,7 +43,11 @@ nakht('dit', 'long', 'Bon, au travail.');
 - `'long'` est sa voix, donc le son `assets/voix/nakht-long.mp3` ;
 - le reste est la phrase affichée.
 
-`npm test` vérifie que chaque pose et chaque voix existe.
+`npm test` vérifie que chaque pose et chaque voix existe, qu’aucune réplique n’est trop longue pour un téléphone, et qu’on n’en lit jamais plus de six de suite sans rien faire.
+
+## Ajouter un mort du jour
+
+Chaque mort de `src/textes/morts.js` a une question, cinq indices (du plus vague au plus clair), six réponses dont la première est la bonne, une explication et une source. Tout le monde voit le même mort le même jour. Un nouveau mort s’ajoute à la fin de la liste.
 
 ## Ajouter une étape
 
@@ -50,7 +55,7 @@ nakht('dit', 'long', 'Bon, au travail.');
 2. Créer un fichier dans `src/jour1/` qui exporte une fonction `async`. L’étape dure tant que la fonction n’est pas finie.
 3. L’ajouter à la liste `ETAPES` de `src/jour1/index.js`.
 
-La partie est enregistrée au début de chaque étape. Pour ne pas casser les sauvegardes, une nouvelle étape s’ajoute à la fin de la liste.
+La partie retient le nom de l’étape en cours et les répliques déjà lues. Si une nouvelle version rend les anciennes parties impossibles à reprendre, il faut augmenter `VERSION` dans `src/moteur/sauvegarde.js` : le joueur recommence le jour 1, mais il garde ses accessoires et son carnet.
 
 ## Vérifier
 
@@ -59,7 +64,7 @@ npm run lint
 npm test
 ```
 
-Les tests jouent les trois chemins en entier, sur téléphone et sur ordinateur. Ils ont besoin d’un navigateur : `npx playwright install chromium`, ou `NAVIGATEUR=chrome npm test` pour prendre le Chrome déjà installé.
+Les tests jouent les trois chemins en entier, sur téléphone et sur ordinateur, et font courir un robot dans 300 parcours pour vérifier que la course peut toujours se gagner. Ils ont besoin d’un navigateur : `npx playwright install chromium`, ou `NAVIGATEUR=chrome npm test` pour prendre le Chrome déjà installé.
 
 ## Mettre en ligne
 

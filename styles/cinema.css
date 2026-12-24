@@ -9,23 +9,39 @@
   justify-content: center;
 }
 
+.halo {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  filter: blur(26px) brightness(0.42) saturate(1.2);
+}
+
+/* Sur un téléphone tenu droit, l’image est haute et la caméra suit l’action : voir cadrage.js. */
 .image-film {
   position: relative;
   width: 100%;
-  aspect-ratio: 16/9;
+  height: 58svh;
   flex: none;
+  overflow: hidden;
 }
 
 .image-film video {
+  position: absolute;
+  left: 0;
+  top: 50%;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  max-width: none;
+  aspect-ratio: 16/9;
+  translate: 0 -50%;
+  object-fit: cover;
   display: block;
 }
 
 .sous-titre {
+  position: relative;
   width: 100%;
-  min-height: 11em;
+  min-height: 9.5em;
   padding: 18px 20px 0;
   display: flex;
   flex-direction: column;
@@ -59,8 +75,9 @@
 
 .bulle {
   position: absolute;
+  z-index: 2;
   left: 12px;
-  bottom: -20px;
+  top: calc(50% + 29svh - 9.5em * 0.5 - 76px);
   width: 92px;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -119,51 +136,51 @@
   translate: -50% 0;
 }
 
-/* Téléphone tenu droit : l’image est tournée d’un quart de tour pour remplir l’écran. */
-#cinema.plein-ecran {
-  left: 50%;
-  top: 50%;
-  right: auto;
-  bottom: auto;
-  width: 100vh;
-  width: 100svh;
-  height: 100vw;
-  translate: -50% -50%;
-  rotate: 90deg;
-}
-
-#cinema.plein-ecran .image-film {
+/* Un pari sur la suite de l’histoire, par-dessus le film qui continue. */
+.pari {
   position: absolute;
-  inset: 0;
-  width: auto;
-  aspect-ratio: auto;
+  z-index: 3;
+  left: 12px;
+  right: 12px;
+  top: calc(10px + env(safe-area-inset-top));
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding: 13px 14px 14px;
+  border-radius: 18px;
+  background: rgba(19, 10, 29, 0.88);
+  border: 2px solid var(--or);
+  text-align: center;
+  opacity: 0;
+  translate: 0 -120%;
+  pointer-events: none;
+  transition:
+    translate 0.35s cubic-bezier(0.2, 1.1, 0.4, 1),
+    opacity 0.25s;
 }
 
-#cinema.plein-ecran .sous-titre {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  min-height: 0;
-  padding: 40px 24px 22px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
+.pari.visible {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
 }
 
-#cinema.plein-ecran .sous-titre p {
-  font-size: 20px;
+.pari .replique {
+  font-size: clamp(14px, 3.9vw, 20px);
 }
 
-#cinema.plein-ecran .bulle {
-  bottom: 86px;
+.pari .reponses {
+  gap: 6px;
 }
 
-#cinema.plein-ecran .commandes {
-  top: 14px;
-  bottom: auto;
+.pari .reponse {
+  min-height: 42px;
+  padding: 5px 12px 4px 8px;
+  font-size: clamp(12.5px, 3.4vw, 16px);
 }
 
 @media (min-aspect-ratio: 1/1) {
-  .seul-portrait {
+  .halo {
     display: none;
   }
 
@@ -171,7 +188,30 @@
     position: absolute;
     inset: 0;
     width: auto;
+    height: auto;
+  }
+
+  .image-film video {
+    inset: 0;
+    height: 100%;
     aspect-ratio: auto;
+    translate: none;
+    object-fit: contain;
+  }
+
+  .pari {
+    left: 50%;
+    right: auto;
+    width: min(720px, 78vw);
+    translate: -50% -120%;
+  }
+
+  .pari.visible {
+    translate: -50% 0;
+  }
+
+  .pari .reponses {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .sous-titre {
@@ -190,6 +230,7 @@
 
   .bulle {
     left: 4%;
+    top: auto;
     bottom: 16svh;
     width: min(17svh, 150px);
   }

@@ -30,14 +30,20 @@ export const RAYONS = {
 
 const A_GAGNER = ['foulard', 'calames', 'chacal', 'couronne', 'scarabee'];
 
-/** Le look choisi par le joueur. */
-export const look = {
+const LOOK_DE_DEPART = {
   fourrure: 'ivoire',
   couleur: 'violet',
   tete: SANS_ACCESSOIRE,
   cou: SANS_ACCESSOIRE,
-  ...memoire.look,
 };
+
+/** Le look choisi par le joueur. Un article qui n'existe pas est remplacé par celui de départ. */
+export const look = Object.fromEntries(
+  Object.entries(LOOK_DE_DEPART).map(([rayon, depart]) => {
+    const choisi = memoire.look?.[rayon];
+    return [rayon, RAYONS[rayon].includes(choisi) ? choisi : depart];
+  }),
+);
 
 export function changerLook(changements) {
   Object.assign(look, changements);

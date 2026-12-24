@@ -1,32 +1,27 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { convertir } from '../src/moteur/anciennes-sauvegardes.js';
+import { reparer, VERSION } from '../src/moteur/sauvegarde.js';
 
-test('une ancienne partie garde ses choix', () => {
-  const { partie, chemins, look } = convertir({
+test('les accessoires et les chemins d’une ancienne version restent', () => {
+  const { partie, chemins, gagnes, look } = reparer({
     look: { couleur: 'or' },
     chemins: ['h', 'n'],
-    partie: { etape: 8, chemin: 'h', confiance: 1, savoirs: ['dents'], or: 0, cache: 2 },
+    gagnes: ['foulard'],
+    partie: { etape: 8, chemin: 'h', or: 0, cache: 2 },
   });
   assert.deepEqual(look, { couleur: 'or' });
   assert.deepEqual(chemins, ['henout', 'nakht']);
-  assert.deepEqual(partie, {
-    etape: 8,
-    chemin: 'henout',
-    savoirs: ['dents'],
-    or: 'fille',
-    cachette: 'sel',
-  });
+  assert.deepEqual(gagnes, ['foulard']);
+  assert.equal(partie, null, 'une ancienne partie ne peut pas être reprise');
 });
 
-test('une partie récente ne change pas', () => {
-  const sauvegarde = {
-    chemins: ['scribe'],
-    partie: { etape: 3, chemin: 'scribe', or: null, cachette: null },
-  };
-  assert.deepEqual(convertir(sauvegarde), sauvegarde);
+test('une partie de la version actuelle ne change pas', () => {
+  const sauvegarde = { chemins: ['scribe'], partie: { version: VERSION, etape: 'tete' } };
+  assert.deepEqual(reparer(sauvegarde), sauvegarde);
 });
 
-test('sans partie en cours, il n’y a rien à reprendre', () => {
-  assert.deepEqual(convertir({}), { partie: null });
+test('une sauvegarde abîmée ne bloque pas le jeu', () => {
+  for (const abimee of [null, 3, 'orakis', [], { gagnes: 'lotus', partie: [1] }]) {
+    assert.deepEqual({ partie: null, ...reparer(abimee) }, { partie: null });
+  }
 });

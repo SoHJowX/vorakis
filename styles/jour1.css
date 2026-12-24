@@ -111,13 +111,20 @@
   line-height: 1.25;
 }
 
+.carte.choisie {
+  scale: 1.05;
+  box-shadow:
+    0 0 0 5px var(--or),
+    0 10px 26px rgba(0, 0, 0, 0.6);
+}
+
 .carte.deja-vu {
   box-shadow:
     0 0 0 3px var(--or),
     0 10px 26px rgba(0, 0, 0, 0.6);
 }
 
-.carte.deja-vu img {
+.carte.deja-vu:not(.choisie) img {
   filter: brightness(0.72);
 }
 
@@ -170,6 +177,10 @@
   background: rgba(122, 60, 240, 0.16);
 }
 
+.liste-des-absents button.choisie {
+  background: rgba(122, 60, 240, 0.36);
+}
+
 .liste-des-absents i {
   font-style: normal;
   color: #b5402e;
@@ -214,16 +225,7 @@
 }
 
 .coulee {
-  animation: coulee 1.5s 0.25s linear both;
-}
-
-@keyframes coulee {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
+  clip-path: inset(0 0 100% 0);
 }
 
 .flanc {
@@ -402,28 +404,6 @@
   translate: -50% 0;
   bottom: -2%;
   width: min(62%, 460px);
-}
-
-.pierre {
-  position: absolute;
-  width: clamp(34px, 9vw, 64px);
-  animation: vole linear both;
-}
-
-@keyframes vole {
-  from {
-    left: var(--x-depart);
-    top: var(--y-depart);
-    rotate: 0deg;
-  }
-  50% {
-    top: calc(var(--y-depart) - 16%);
-  }
-  to {
-    left: var(--x-arrivee);
-    top: var(--y-arrivee);
-    rotate: 720deg;
-  }
 }
 
 @media (max-aspect-ratio: 3/4) {

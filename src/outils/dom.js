@@ -1,10 +1,11 @@
 export const $ = (selecteur) => document.querySelector(selecteur);
 
-/** Ajoute les espaces insécables que demande la ponctuation française. */
+/** Ajoute les espaces insécables de la ponctuation française, et garde « retiens-le » entier. */
 function composer(texte) {
   return String(texte)
     .replace(/ ([:?!;»])/g, '\u00a0$1')
-    .replace(/« /g, '«\u00a0');
+    .replace(/« /g, '«\u00a0')
+    .replace(/(?<=\p{L})-(?=\p{L})/gu, '-\u2060');
 }
 
 export function creer(balise, classe = '', texte = '') {
@@ -45,11 +46,17 @@ export function relancerAnimation(element, classe) {
   element.classList.add(classe);
 }
 
+/** Le temps de lire : un doigt qui tapote pour avancer ne doit pas choisir sans le vouloir. */
+const DELAI_AVANT_DE_CHOISIR = 420;
+
 /** Attend un clic sur l'un des boutons { cle: bouton } et donne sa clé. */
-export function attendreUnClic(boutons) {
+export function attendreUnClic(boutons, { delai = DELAI_AVANT_DE_CHOISIR } = {}) {
+  const ouverture = performance.now() + delai;
   return new Promise((resoudre) => {
     for (const [cle, bouton] of Object.entries(boutons)) {
-      bouton.addEventListener('click', () => resoudre(cle), { once: true });
+      bouton.addEventListener('click', () => {
+        if (performance.now() >= ouverture) resoudre(cle);
+      });
     }
   });
 }

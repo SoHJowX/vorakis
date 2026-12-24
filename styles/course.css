@@ -1,0 +1,71 @@
+/* La course : elle prend presque tout l’écran, et le panneau ne garde que l’essentiel. */
+
+.course {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.en-course {
+  touch-action: none;
+}
+
+.en-course #panneau {
+  min-height: 27svh;
+  gap: 9px;
+}
+
+.en-course #barre.visible {
+  opacity: 0;
+}
+
+.compteurs {
+  display: flex;
+  gap: 26px;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.vies {
+  color: #ff5a48;
+  letter-spacing: 0.1em;
+  font-family: system-ui, sans-serif;
+}
+
+.pains::before {
+  content: '';
+  display: inline-block;
+  width: 30px;
+  height: 20px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  background: url(../assets/objets/pain.webp) center / contain no-repeat;
+}
+
+.aide-course {
+  font-size: clamp(13px, 3.7vw, 18px);
+}
+
+.aide-course.urgent {
+  color: var(--or);
+  font-size: clamp(17px, 5vw, 26px);
+  animation: appel 0.5s infinite;
+}
+
+.cacher {
+  animation: appel 0.8s infinite;
+}
+
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .en-course #panneau {
+    min-height: 0;
+    flex-direction: row;
+    gap: 18px;
+    padding: 6px 16px;
+  }
+
+  .aide-course {
+    font-size: 12px;
+  }
+}

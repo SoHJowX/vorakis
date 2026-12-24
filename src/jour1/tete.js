@@ -4,7 +4,7 @@ import { faireEntrer, faireFace, viderLaScene } from '../moteur/acteurs.js';
 import { apprendre } from '../moteur/carnet.js';
 import { creerZone } from '../moteur/decor.js';
 import { dire, questionner } from '../moteur/dialogue.js';
-import { afficher, creerTexte } from '../moteur/panneau.js';
+import { afficher, choisir, creerTexte, secouer } from '../moteur/panneau.js';
 import { partie } from '../moteur/partie.js';
 import { bruit } from '../moteur/son.js';
 import { tete as textes } from '../textes/atelier.js';
@@ -19,25 +19,27 @@ const TROUS = {
 };
 const BON_TROU = 'nez';
 
-/** Par où passe le crochet qui sort le cerveau ? */
+const COUPS_POUR_CASSER = 3;
+const QUESTIONS_PERMISES = 2;
+
+/** Par où passe le crochet qui sort le cerveau, et qu'est-ce qu'on en fait ? */
 export async function tete() {
   entrerDansLAtelier();
   faireFace('nakht');
   await dire(textes.debut);
   await dire(textes.nebi[partie.chemin]);
   await dire(textes.crochet);
-
-  const erreurs = await chercherLeTrou();
+  await chercherLeTrou();
 
   faireFace('nakht');
-  await dire(textes.nez);
-  if (!erreurs) await dire(textes.premierCoup);
-  await dire(textes.cerveau);
-  await apprendre('nez');
-  await questionner(textes.demande, textes.questions, textes.suite);
+  const { question, reponses, juste } = textes.cerveau;
+  const choix = await choisir(question, reponses);
+  await dire(choix === juste ? textes.bien : textes.mal);
+  await dire(textes.coeur);
+  apprendre('nez');
+  await questionner(textes.demande, textes.questions, textes.suite, QUESTIONS_PERMISES);
 }
 
-/** Donne le nombre d'erreurs. */
 async function chercherLeTrou() {
   const essayes = [];
   for (;;) {
@@ -49,9 +51,10 @@ async function chercherLeTrou() {
     for (const zone of Object.values(zones)) zone.remove();
     await enfoncer(crochet, trou);
     if (trou === BON_TROU) {
+      await casserLOs(dessin, crochet);
       await sortirLeCerveau(dessin, crochet);
       dessin.remove();
-      return essayes.length;
+      return;
     }
 
     essayes.push(trou);
@@ -89,6 +92,30 @@ async function enfoncer(crochet, trou) {
   crochet.style.rotate = `${angle}deg`;
   bruit('vole');
   await attendre(420);
+}
+
+/** Trois coups secs, et l'os au fond du nez cède. */
+async function casserLOs(dessin, crochet) {
+  const nez = creerZone('');
+  const { x, y } = TROUS[BON_TROU];
+  nez.classList.add('a-taper');
+  nez.style.left = `${x}%`;
+  nez.style.top = `${y}%`;
+  dessin.append(nez);
+  afficher(creerTexte(textes.casser));
+
+  for (let coup = 1; coup <= COUPS_POUR_CASSER; coup += 1) {
+    await attendreUnClic({ nez }, { delai: 120 });
+    crochet.animate(
+      { transform: ['translate(0, 0)', 'translate(22%, -14%)', 'translate(0, 0)'] },
+      { duration: 170 },
+    );
+    bruit(coup === COUPS_POUR_CASSER ? 'pierre' : 'lourd', 0.7);
+    secouer(coup * 15);
+  }
+  nez.remove();
+  afficher();
+  await attendre(250);
 }
 
 async function sortirLeCerveau(dessin, crochet) {

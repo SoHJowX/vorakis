@@ -1,12 +1,10 @@
-import { faireEntrer, viderLaScene } from '../moteur/acteurs.js';
+import { faireEntrer, faireFace, viderLaScene } from '../moteur/acteurs.js';
 import { apprendre } from '../moteur/carnet.js';
-import { dire } from '../moteur/dialogue.js';
-import { choisirUneCarte, regarderDePres } from '../moteur/gros-plan.js';
-import { choisir } from '../moteur/panneau.js';
+import { dire, repondre } from '../moteur/dialogue.js';
+import { etalerLesCartes, examinerLesCartes, montrerDesCartes } from '../moteur/gros-plan.js';
+import { partie } from '../moteur/partie.js';
 import { bruit } from '../moteur/son.js';
 import { chezHenout as textes } from '../textes/matin.js';
-
-const BRUITS = { grain: 'grain', meule: 'pierre' };
 
 /** La boulangère : pourquoi tout le monde a mal aux dents ? */
 export async function chezHenout() {
@@ -17,41 +15,33 @@ export async function chezHenout() {
   await dire(textes.baki);
   viderLaScene();
 
-  await regarderLesIndices();
-  await trouverLaCause();
+  await trouverLesCauses();
 
   bruit('juste');
   await dire(textes.juste);
-  await apprendre('dents');
+  apprendre('dents');
+  partie.conseil = (await repondre(null, textes.conseils)).cle;
   await dire(textes.fin);
 }
 
-async function regarderLesIndices() {
-  const { consigne, indices } = textes;
-  const titres = Object.fromEntries(
-    Object.entries(indices).map(([nom, { titre }]) => [nom, titre]),
-  );
-  const vus = new Set();
-  while (vus.size < Object.keys(indices).length) {
-    const nom = await choisirUneCarte(consigne, titres, [...vus]);
-    vus.add(nom);
-    bruit(BRUITS[nom] ?? 'trouve', 0.7);
-    await regarderDePres(nom, indices[nom]);
-  }
-}
-
-async function trouverLaCause() {
-  const { question, causes } = textes;
-  const reponses = causes.map(({ texte }) => texte);
-  const dejaVues = [];
+async function trouverLesCauses() {
+  let { table, cartes } = etalerLesIndices();
+  await examinerLesCartes(cartes, textes.indices, textes);
   for (;;) {
-    faireEntrer('orakis', 'pense');
-    faireEntrer('henout', 'calme');
-    const choix = await choisir(question, reponses, { dejaVues });
-    if (causes[choix].juste) return;
+    const choisies = await montrerDesCartes(cartes, textes.question, textes.causes.length);
+    table.remove();
+    faireFace('henout');
+    const fausse = choisies.find((nom) => !textes.causes.includes(nom));
+    if (!fausse) return;
 
-    dejaVues.push(choix);
     bruit('faux');
-    await dire(causes[choix].erreur);
+    await dire(textes.erreurs[fausse]);
+    viderLaScene();
+    ({ table, cartes } = etalerLesIndices());
   }
 }
+
+const etalerLesIndices = () =>
+  etalerLesCartes(
+    Object.fromEntries(Object.entries(textes.indices).map(([nom, { titre }]) => [nom, titre])),
+  );

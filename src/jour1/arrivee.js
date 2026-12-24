@@ -13,8 +13,8 @@ export async function arrivee() {
   montrerDecor('thebes');
   reglerMusique({ volume: 0.5, clarte: 1500 });
   bruit('lourd');
-  await annoncer(textes.annonce.titre, { sousTitre: textes.annonce.sousTitre, secondes: 2.4 });
-  await attendre(700);
+  await annoncer(textes.annonce.titre, { sousTitre: textes.annonce.sousTitre, secondes: 2.2 });
+  await attendre(500);
   await dire(textes.debut, { x: '50%' });
   viderLaScene();
 
