@@ -67,6 +67,13 @@ Le site est servi par GitHub Pages depuis la branche `main`. Chaque `git push` m
 
 ## Crédits
 
+- Musique : créée avec Suno.
+- Décors : images générées par IA. Personnages et animations : dessinés avec l’aide de l’IA.
+- Voix : synthétiques, avec [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), licence Apache 2.0.
 - Bruitages : [Oculus Audio Pack 1](https://developers.meta.com/horizon/downloads/package/oculus-audio-pack-1/) de Meta, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), sons coupés et mélangés.
 - Autres bruitages, en CC0 : [SFX Kit](https://huggingface.co/datasets/wyzowl/sfx-kit) de Wyzowl, [Kenney](https://kenney.nl/assets) et Freesound.
 - Police : [Syncopate](https://fonts.google.com/specimen/Syncopate), licence Apache 2.0.
+
+Le texte complet, avec le contact et la protection des données, est dans `src/textes/mentions.js`.
+
+© 2026 Vorakis. Orakis, son univers et le logo sont des créations originales. Pour les réutiliser : contact@vorakis.com.

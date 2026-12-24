@@ -77,6 +77,22 @@ test('avec l’homme au masque, sur un téléphone couché', () =>
     assert.match(textes, /Un serpent, ça mord\. Cherche la trace de ses dents/);
   }));
 
+test('les mentions s’ouvrent depuis l’accueil, avec le contact', () =>
+  avecUnePage(TELEPHONE, async (page) => {
+    const joueur = new Joueur(page, {});
+    await joueur.ouvrir(adresse);
+    await joueur.passerLeFilm();
+    await joueur.cliquer('.lien-mentions');
+    await joueur.attendre(200);
+    const contact = page.locator('#mentions a[href="mailto:contact@vorakis.com"]');
+    assert.equal(await contact.count(), 1);
+
+    await joueur.cliquer('#mentions .bouton');
+    await joueur.attendre(200);
+    assert.equal(await page.locator('#mentions').isVisible(), false);
+    assert.deepEqual(joueur.erreurs, []);
+  }));
+
 test('une partie d’une ancienne version se reprend où elle s’est arrêtée', () =>
   avecUnePage(TELEPHONE, async (page) => {
     const joueur = new Joueur(page, { chemin: HENOUT });

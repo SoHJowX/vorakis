@@ -13,6 +13,7 @@ export const accueil = {
   jouer: 'Jouer',
   reprendre: 'Reprendre',
   recommencer: 'Recommencer le jour 1',
+  mentions: 'Mentions et crédits',
   vestiaire: 'Mon Orakis',
   revoirIntro: 'Revoir l’intro',
   jours: [
@@ -106,23 +107,5 @@ export const bilan = {
   partager: 'Partager mon résultat',
   copie: 'Copié !',
   sources: 'Ce qui est vrai, ce qui est inventé',
-  credits: 'Crédits',
+  mentions: 'Mentions et crédits',
 };
-
-/** La licence du premier demande de citer l'auteur, de donner le lien et de dire que les sons ont changé. */
-export const credits = [
-  {
-    texte: 'Bruitages : Oculus Audio Pack 1, de Meta, licence CC BY 4.0. Les sons ont été coupés et mélangés.',
-    liens: [
-      { nom: 'Oculus Audio Pack 1', adresse: 'https://developers.meta.com/horizon/downloads/package/oculus-audio-pack-1/' },
-      { nom: 'Licence', adresse: 'https://creativecommons.org/licenses/by/4.0/deed.fr' },
-    ],
-  },
-  {
-    texte: 'Autres bruitages, libres de droits : SFX Kit de Wyzowl, Kenney et Freesound.',
-    liens: [
-      { nom: 'SFX Kit', adresse: 'https://huggingface.co/datasets/wyzowl/sfx-kit' },
-      { nom: 'Kenney', adresse: 'https://kenney.nl/assets' },
-    ],
-  },
-];

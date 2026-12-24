@@ -1,7 +1,8 @@
-/* Le carnet et l’écran de fin du jour 1. */
+/* Les écrans à lire : le carnet, la fin du jour 1 et les mentions. */
 
 #carnet,
-#bilan {
+#bilan,
+#mentions {
   overflow-y: auto;
   padding: calc(22px + env(safe-area-inset-top)) 18px calc(44px + env(safe-area-inset-bottom));
   display: flex;
@@ -15,12 +16,14 @@
 }
 
 #carnet > *,
-#bilan > * {
+#bilan > *,
+#mentions > * {
   flex: none;
 }
 
 #carnet h2,
-#bilan h2 {
+#bilan h2,
+#mentions h2 {
   margin-top: 12px;
   font-size: clamp(17px, 4.6vw, 22px);
 }
@@ -146,6 +149,39 @@
   color: #eadfd6;
 }
 
-#bilan a {
+#bilan a,
+#mentions a {
   color: var(--lilas);
+  overflow-wrap: anywhere;
+}
+
+#bilan a + a,
+#mentions a + a {
+  margin-left: 10px;
+}
+
+#mentions {
+  gap: 6px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#mentions h3,
+#mentions p {
+  width: min(640px, 100%);
+}
+
+#mentions h3 {
+  margin-top: 16px;
+  font-size: 15px;
+  color: var(--or);
+}
+
+#mentions p {
+  font: var(--texte-courant);
+  color: #eadfd6;
+}
+
+#mentions .bouton {
+  margin-top: 26px;
 }

@@ -27,6 +27,17 @@ export function creerImage(fichier, classe = '', description = '') {
   return image;
 }
 
+/** Crée un lien. Une page web s'ouvre dans un nouvel onglet, pour ne pas quitter la partie. */
+export function creerLien({ nom, adresse }) {
+  const lien = creer('a', '', nom);
+  lien.href = adresse;
+  if (adresse.startsWith('https:')) {
+    lien.target = '_blank';
+    lien.rel = 'noopener';
+  }
+  return lien;
+}
+
 /** Rejoue l'animation CSS d'une classe, même si l'élément la porte déjà. */
 export function relancerAnimation(element, classe) {
   element.classList.remove(classe);

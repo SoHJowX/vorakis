@@ -1,12 +1,13 @@
-import { $, attendreUnClic, creer, ecrire } from '../outils/dom.js';
+import { $, attendreUnClic, creer, creerLien, ecrire } from '../outils/dom.js';
 import { creerEntree } from '../moteur/carnet.js';
 import { memoire } from '../moteur/memoire.js';
 import { creerBouton } from '../moteur/panneau.js';
 import { partie } from '../moteur/partie.js';
 import { bruit, voix } from '../moteur/son.js';
 import { creerOrakisVivant } from '../orakis/vivant.js';
-import { bilan as textes, credits, vestiaire } from '../textes/interface.js';
+import { bilan as textes, vestiaire } from '../textes/interface.js';
 import { savoirs, sources } from '../textes/savoirs.js';
+import { creerMentions } from './mentions.js';
 import { creerVignette } from './vignette.js';
 
 const ADRESSE = 'vorakis.com';
@@ -41,7 +42,7 @@ export async function montrerBilan() {
     creerGrille(partie.savoirs.map((savoir) => savoirs[savoir])),
     creer('p', 'paragraphe', textes.utilite),
     creerSources(),
-    creerCredits(),
+    creerDepliant(textes.mentions, creerMentions()),
   );
   ecran.hidden = false;
   ecran.scrollTop = 0;
@@ -92,33 +93,18 @@ function creerBoutons(rejouer, texteAPartager) {
 
 /** Ce qui est vrai et ce qui est inventé, avec un lien vers chaque source. */
 function creerSources() {
-  const details = creer('details');
-  details.append(creer('summary', '', textes.sources));
-  for (const { sujet, statut, texte, lien } of sources) {
+  const elements = sources.flatMap(({ sujet, statut, texte, lien }) => {
     const titre = creer('h3', '', sujet);
     titre.append(creer('em', '', statut));
     const explication = creer('p', '', `${texte} `);
     if (lien) explication.append(creerLien(lien));
-    details.append(titre, explication);
-  }
-  return details;
+    return [titre, explication];
+  });
+  return creerDepliant(textes.sources, elements);
 }
 
-function creerCredits() {
+function creerDepliant(titre, elements) {
   const details = creer('details');
-  details.append(creer('summary', '', textes.credits));
-  for (const { texte, liens } of credits) {
-    const paragraphe = creer('p', '', texte);
-    for (const lien of liens) paragraphe.append(' ', creerLien(lien));
-    details.append(paragraphe);
-  }
+  details.append(creer('summary', '', titre), ...elements);
   return details;
-}
-
-function creerLien({ adresse, nom }) {
-  const lien = creer('a', '', nom);
-  lien.href = adresse;
-  lien.target = '_blank';
-  lien.rel = 'noopener';
-  return lien;
 }

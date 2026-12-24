@@ -351,6 +351,17 @@
   color: #a893bf;
 }
 
+.lien-mentions {
+  min-height: 32px;
+  padding: 0 12px;
+  font-weight: 400;
+  font-size: 11px;
+  color: #dcc8ff;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 #accueil .bouton-son {
   position: absolute;
   z-index: 3;

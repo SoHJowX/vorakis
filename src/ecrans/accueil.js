@@ -7,6 +7,7 @@ import { creerOrakisVivant } from '../orakis/vivant.js';
 import { intro } from '../textes/films.js';
 import { accueil as textes } from '../textes/interface.js';
 import { creerBoutonSon } from './bouton-son.js';
+import { ouvrirMentions } from './mentions.js';
 import { ouvrirVestiaire } from './vestiaire.js';
 import { creerPoussiere, creerVille, suivreLaTaille } from './ville.js';
 
@@ -27,6 +28,7 @@ export async function ouvrirAccueil() {
   setTimeout(() => orakis.reagir('salut', 2200), 900);
 
   boutons.intro.addEventListener('click', revoirIntro);
+  boutons.mentions.addEventListener('click', ouvrirMentions);
   boutons.vestiaire.addEventListener('click', async () => {
     await ouvrirLeSon();
     bruit('clic');
@@ -102,6 +104,7 @@ function creerMenu() {
     vestiaire: creer('button', 'petit-bouton', textes.vestiaire),
     intro: creer('button', 'petit-bouton', textes.revoirIntro),
     recommencer: creer('button', 'petit-bouton', textes.recommencer),
+    mentions: creer('button', 'lien-mentions', textes.mentions),
   };
   boutons.recommencer.hidden = !memoire.partie;
 
@@ -110,7 +113,13 @@ function creerMenu() {
   const jours = creer('ol', 'jours');
   jours.append(...textes.jours.map(creerJour));
   const menu = creer('nav', 'menu');
-  menu.append(creer('p', 'mission', textes.mission), boutons.jouer, petitsBoutons, jours);
+  menu.append(
+    creer('p', 'mission', textes.mission),
+    boutons.jouer,
+    petitsBoutons,
+    jours,
+    boutons.mentions,
+  );
   return { menu, boutons };
 }
 

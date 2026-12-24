@@ -6,6 +6,7 @@ import { BRUITS, VOIX } from '../src/moteur/liste-des-sons.js';
 import * as atelier from '../src/textes/atelier.js';
 import * as films from '../src/textes/films.js';
 import * as matin from '../src/textes/matin.js';
+import { mentions } from '../src/textes/mentions.js';
 import { savoirs, sources } from '../src/textes/savoirs.js';
 import * as soir from '../src/textes/soir.js';
 
@@ -56,6 +57,8 @@ test('les sous-titres ne se chevauchent pas', () => {
   }
 });
 
-test('chaque source a une adresse sûre', () => {
-  for (const { lien } of sources) if (lien) assert.match(lien.adresse, /^https:\/\//);
+test('chaque lien a une adresse sûre', () => {
+  const liens = [...parcourir([sources, mentions])].filter((objet) => objet.adresse);
+  assert.ok(liens.length > 10);
+  for (const { adresse } of liens) assert.match(adresse, /^(https:\/\/|mailto:)/);
 });
