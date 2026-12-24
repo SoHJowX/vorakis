@@ -1,0 +1,205 @@
+/* Les films. La phrase est sous l’image sur un téléphone, et dessus sur un grand écran. */
+
+#cinema {
+  z-index: 40;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-film {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  flex: none;
+}
+
+.image-film video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.sous-titre {
+  width: 100%;
+  min-height: 11em;
+  padding: 18px 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.sous-titre.visible {
+  opacity: 1;
+}
+
+.sous-titre b {
+  font-size: 12px;
+  color: var(--or);
+}
+
+.sous-titre p {
+  font-size: clamp(17px, 4.8vw, 30px);
+  line-height: 1.42;
+  max-width: 24em;
+  text-wrap: balance;
+}
+
+.sous-titre.orakis b,
+.sous-titre.orakis p {
+  color: #d9c4ff;
+}
+
+.bulle {
+  position: absolute;
+  left: 12px;
+  bottom: -20px;
+  width: 92px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #43256b;
+  border: 4px solid var(--encre);
+  box-shadow: 0 0 0 4px var(--lilas);
+  scale: 0;
+  transition: scale 0.2s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.bulle.visible {
+  scale: 1;
+}
+
+.bulle canvas {
+  position: absolute;
+  left: 50%;
+  top: -52%;
+  height: 184%;
+  aspect-ratio: 640/760;
+  translate: -50% 0;
+}
+
+.commandes {
+  position: absolute;
+  right: 14px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+}
+
+.commandes button {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: rgba(19, 10, 29, 0.75);
+  border: 2px solid var(--lilas);
+  font-size: 13px;
+}
+
+.lancer {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  white-space: nowrap;
+  animation: appel 1.6s infinite;
+}
+
+.ouverture .lancer {
+  top: auto;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  translate: -50% 0;
+}
+
+/* Téléphone tenu droit : l’image est tournée d’un quart de tour pour remplir l’écran. */
+#cinema.plein-ecran {
+  left: 50%;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  width: 100vh;
+  width: 100svh;
+  height: 100vw;
+  translate: -50% -50%;
+  rotate: 90deg;
+}
+
+#cinema.plein-ecran .image-film {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+}
+
+#cinema.plein-ecran .sous-titre {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 0;
+  padding: 40px 24px 22px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
+}
+
+#cinema.plein-ecran .sous-titre p {
+  font-size: 20px;
+}
+
+#cinema.plein-ecran .bulle {
+  bottom: 86px;
+}
+
+#cinema.plein-ecran .commandes {
+  top: 14px;
+  bottom: auto;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .seul-portrait {
+    display: none;
+  }
+
+  .image-film {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    aspect-ratio: auto;
+  }
+
+  .sous-titre {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    min-height: 0;
+    padding: 60px 24px 4.5svh;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  }
+
+  .sous-titre p {
+    font-size: clamp(17px, 2.5vw, 34px);
+  }
+
+  .bulle {
+    left: 4%;
+    bottom: 16svh;
+    width: min(17svh, 150px);
+  }
+
+  .commandes {
+    top: calc(14px + env(safe-area-inset-top));
+    bottom: auto;
+  }
+
+  .ouverture .lancer {
+    bottom: 9svh;
+  }
+}

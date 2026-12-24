@@ -1,0 +1,72 @@
+# Les aventures d’Orakis
+
+Un jeu d’enquête dans l’Égypte de Toutânkhamon. Orakis, un extraterrestre qui ne connaît pas les humains, arrive à Thèbes quelques jours avant la mort du roi. Pour savoir de quoi il va mourir, il se fait embaucher chez les embaumeurs.
+
+On y joue sur [vorakis.com](https://vorakis.com).
+
+Le jeu est en HTML, CSS et JavaScript, sans bibliothèque et sans étape de construction : le navigateur lit directement les fichiers de ce dossier.
+
+## Lancer le jeu
+
+Il faut [Node.js](https://nodejs.org) 22 ou plus récent.
+
+```sh
+npm install
+npm start
+```
+
+Le jeu tourne ensuite sur http://127.0.0.1:8080. Ouvrir `index.html` d’un double clic ne marche pas : le navigateur refuse de charger les modules sans serveur.
+
+## Où trouver quoi
+
+| Dossier       | Contenu                                                                        |
+| ------------- | ------------------------------------------------------------------------------ |
+| `src/textes/` | Tous les textes : dialogues, boutons, sous-titres, sources                     |
+| `src/jour1/`  | Le déroulé du jour 1, une étape par fichier, dans l’ordre donné par `index.js` |
+| `src/moteur/` | Ce qui servira à tous les jours : son, décors, personnages, dialogues, films   |
+| `src/orakis/` | Le personnage : son look, son dessin, ses animations                           |
+| `src/ecrans/` | L’accueil, le vestiaire et l’écran de fin                                      |
+| `styles/`     | Une feuille de style par partie de l’écran                                     |
+| `assets/`     | Images, sons, voix, films et polices                                           |
+
+## Changer un dialogue
+
+Les dialogues s’écrivent comme une pièce de théâtre :
+
+```js
+nakht('dit', 'long', 'Bon, au travail.');
+```
+
+- `nakht` est celui qui parle ;
+- `'dit'` est sa pose, donc l’image `assets/personnages/nakht-dit.webp` ;
+- `'long'` est sa voix, donc le son `assets/voix/nakht-long.mp3` ;
+- le reste est la phrase affichée.
+
+`npm test` vérifie que chaque pose et chaque voix existe.
+
+## Ajouter une étape
+
+1. Écrire ses textes dans `src/textes/`.
+2. Créer un fichier dans `src/jour1/` qui exporte une fonction `async`. L’étape dure tant que la fonction n’est pas finie.
+3. L’ajouter à la liste `ETAPES` de `src/jour1/index.js`.
+
+La partie est enregistrée au début de chaque étape. Pour ne pas casser les sauvegardes, une nouvelle étape s’ajoute à la fin de la liste.
+
+## Vérifier
+
+```sh
+npm run lint
+npm test
+```
+
+Les tests jouent les trois chemins en entier, sur téléphone et sur ordinateur. Ils ont besoin d’un navigateur : `npx playwright install chromium`, ou `NAVIGATEUR=chrome npm test` pour prendre le Chrome déjà installé.
+
+## Mettre en ligne
+
+Le site est servi par GitHub Pages depuis la branche `main`. Chaque `git push` met [vorakis.com](https://vorakis.com) à jour en une ou deux minutes.
+
+## Crédits
+
+- Bruitages : [Oculus Audio Pack 1](https://developers.meta.com/horizon/downloads/package/oculus-audio-pack-1/) de Meta, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), sons coupés et mélangés.
+- Autres bruitages, en CC0 : [SFX Kit](https://huggingface.co/datasets/wyzowl/sfx-kit) de Wyzowl, [Kenney](https://kenney.nl/assets) et Freesound.
+- Police : [Syncopate](https://fonts.google.com/specimen/Syncopate), licence Apache 2.0.

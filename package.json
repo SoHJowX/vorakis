@@ -1,0 +1,23 @@
+{
+  "name": "orakis",
+  "version": "1.0.0",
+  "description": "Les aventures d’Orakis : un jeu d’enquête dans l’Égypte de Toutânkhamon",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node outils/serveur.js",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
+}

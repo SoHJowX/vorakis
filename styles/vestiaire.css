@@ -1,0 +1,234 @@
+/* Le vestiaire : Orakis sur son podium, et les étagères de couleurs et d’accessoires. */
+
+#vestiaire {
+  z-index: 30;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: #2b1250;
+}
+
+.podium {
+  position: relative;
+  overflow: hidden;
+}
+
+.podium h2 {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: calc(16px + env(safe-area-inset-top));
+  text-align: center;
+  font-size: clamp(19px, 5.4vw, 30px);
+}
+
+.rayons {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 240vmax;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(#3a1a6e 0 15deg, #2b1250 15deg 30deg);
+  animation: tourner 60s linear infinite;
+}
+
+@keyframes tourner {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.podium::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 3%;
+  width: min(70%, 360px);
+  aspect-ratio: 5;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--violet);
+  box-shadow: 0 9px 0 var(--violet-fonce);
+}
+
+.podium .heros {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 7%;
+  height: min(86%, 640px);
+  aspect-ratio: 640/760;
+  translate: -50% 0;
+}
+
+.choix {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px calc(16px + env(safe-area-inset-bottom));
+  background: var(--nuit);
+}
+
+.etageres {
+  display: grid;
+  gap: 9px;
+  width: min(620px, 100%);
+}
+
+.etagere {
+  display: grid;
+  grid-template-columns: clamp(72px, 20vw, 96px) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.etagere h3 {
+  font-size: clamp(11px, 2.9vw, 14px);
+  color: var(--lilas);
+}
+
+.cases {
+  --taille-case: clamp(50px, 14.2vw, 60px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tete .cases {
+  max-width: calc(4 * var(--taille-case) + 22px);
+}
+
+.case {
+  position: relative;
+  aspect-ratio: 1;
+  width: var(--taille-case);
+  border-radius: 13px;
+  background: var(--teinte, #3a2450);
+  border: 3px solid transparent;
+  display: grid;
+  place-items: center;
+  transition: scale 0.15s;
+}
+
+.couleur .case,
+.fourrure .case {
+  border-radius: 50%;
+  width: clamp(36px, 10vw, 44px);
+  box-shadow: inset 0 0 0 3px rgba(42, 21, 54, 0.35);
+}
+
+.case:hover {
+  scale: 1.07;
+}
+
+.case.choisie {
+  border-color: var(--or);
+  box-shadow:
+    0 0 0 3px var(--nuit),
+    0 0 0 5px var(--or);
+}
+
+.vignette {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  display: block;
+}
+
+.case .aucun {
+  width: 46%;
+  height: 4px;
+  border-radius: 3px;
+  background: #a893bf;
+  rotate: -45deg;
+}
+
+.case.verrouillee .vignette {
+  filter: brightness(0) opacity(0.5);
+}
+
+.case.verrouillee::after {
+  content: '?';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  color: var(--or);
+}
+
+.info {
+  min-height: 1.5em;
+  font-size: clamp(12px, 3.2vw, 15px);
+  color: #e4d6f6;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  #vestiaire {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  .choix {
+    justify-content: center;
+    padding: 20px 26px;
+    gap: 18px;
+    overflow-y: auto;
+  }
+
+  .etageres {
+    gap: 20px;
+  }
+
+  .podium .heros {
+    height: min(78%, 700px);
+    bottom: 9%;
+  }
+
+  .cases {
+    --taille-case: clamp(56px, 6vw, 86px);
+  }
+
+  .etagere {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+
+  .couleur .case,
+  .fourrure .case {
+    width: clamp(40px, 3.8vw, 54px);
+  }
+}
+
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .choix {
+    padding: 10px 14px;
+    gap: 7px;
+    justify-content: flex-start;
+  }
+
+  .etageres {
+    gap: 7px;
+  }
+
+  .cases {
+    --taille-case: 40px;
+    gap: 5px;
+  }
+
+  .couleur .case,
+  .fourrure .case {
+    width: 30px;
+  }
+
+  .tete .cases {
+    max-width: none;
+  }
+
+  .info {
+    font-size: 13px;
+  }
+}

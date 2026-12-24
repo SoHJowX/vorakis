@@ -1,0 +1,103 @@
+@font-face {
+  font-family: Syncopate;
+  font-weight: 700;
+  src: url(../assets/polices/syncopate-bold.woff2) format('woff2');
+  font-display: block;
+}
+
+@font-face {
+  font-family: Syncopate;
+  font-weight: 400;
+  src: url(../assets/polices/syncopate-regular.woff2) format('woff2');
+  font-display: block;
+}
+
+:root {
+  color-scheme: dark;
+  --nuit: #130a1d;
+  --nuit-claire: #22122f;
+  --violet: #7a3cf0;
+  --violet-fonce: #4c1fa6;
+  --lilas: #bc95ff;
+  --ivoire: #f6eada;
+  --or: #f2c24a;
+  --encre: #2a1536;
+  --terne: #4a3163;
+  --texte-courant: 400 16px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--nuit);
+  overflow: hidden;
+}
+
+body {
+  color: var(--ivoire);
+  font:
+    700 16px/1.45 Syncopate,
+    'Trebuchet MS',
+    sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+h2,
+h3,
+p,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.ecran {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: var(--nuit);
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  #annonce.visible {
+    animation-duration: 1.5s !important;
+  }
+  .passant,
+  .oiseaux {
+    display: none;
+  }
+}

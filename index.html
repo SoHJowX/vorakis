@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Les aventures d’Orakis</title>
+    <meta
+      name="description"
+      content="Un jeu d’enquête dans l’Égypte de Toutânkhamon : on habille Orakis, on trouve un travail chez les embaumeurs et on cherche de quoi les gens sont morts."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vorakis.com/" />
+    <meta property="og:title" content="Les aventures d’Orakis" />
+    <meta
+      property="og:description"
+      content="Toutânkhamon est mort à 19 ans. Personne ne sait de quoi. À toi d’enquêter."
+    />
+    <meta property="og:image" content="https://vorakis.com/assets/partage.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/icone.png" />
+    <link rel="apple-touch-icon" href="assets/icone-telephone.png" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/scene.css" />
+    <link rel="stylesheet" href="styles/panneau.css" />
+    <link rel="stylesheet" href="styles/jour1.css" />
+    <link rel="stylesheet" href="styles/cinema.css" />
+    <link rel="stylesheet" href="styles/accueil.css" />
+    <link rel="stylesheet" href="styles/vestiaire.css" />
+    <link rel="stylesheet" href="styles/carnet.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <main id="jeu">
+      <section id="scene">
+        <div id="decors"></div>
+        <div id="objets"></div>
+        <div id="acteurs"></div>
+        <div id="annonce" aria-live="polite"></div>
+        <header id="barre">
+          <button id="bouton-accueil" aria-label="Revenir à l’accueil">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 11.5L12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" />
+            </svg>
+          </button>
+          <span id="jour">Jour 1</span>
+          <button id="bouton-carnet">Carnet <b>0</b></button>
+        </header>
+      </section>
+      <section id="panneau" aria-live="polite"></section>
+
+      <!-- Les écrans qui passent par-dessus la partie -->
+      <section id="carnet" class="ecran" hidden></section>
+      <section id="bilan" class="ecran" hidden></section>
+      <section id="accueil" class="ecran" hidden></section>
+      <section id="vestiaire" class="ecran" hidden></section>
+      <section id="cinema" class="ecran" hidden></section>
+    </main>
+  </body>
+</html>
