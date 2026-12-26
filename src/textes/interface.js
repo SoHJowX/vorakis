@@ -131,7 +131,7 @@ export const bilan = {
 };
 
 export const partage = {
-  adresse: 'vorakis.com',
+  adresse: 'orakis.netlify.app',
   accroche: 'Et toi, tu tiendrais une journée ?',
   sousTitre: 'Mon premier jour chez les embaumeurs',
   texte: 'Mon premier jour chez les embaumeurs :',

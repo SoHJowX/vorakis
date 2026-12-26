@@ -2,7 +2,7 @@
 
 Un jeu d’enquête dans l’Égypte de Toutânkhamon. Orakis, un extraterrestre qui ne connaît pas les humains, arrive à Thèbes quelques jours avant la mort du roi. Pour savoir de quoi il va mourir, il se fait embaucher chez les embaumeurs.
 
-On y joue sur [vorakis.com](https://vorakis.com).
+On y joue sur [orakis.netlify.app](https://orakis.netlify.app).
 
 Le jeu est en HTML, CSS et JavaScript, sans bibliothèque et sans étape de construction : le navigateur lit directement les fichiers de ce dossier.
 
@@ -68,7 +68,9 @@ Les tests jouent les trois chemins en entier, sur téléphone et sur ordinateur,
 
 ## Mettre en ligne
 
-Le site est servi par GitHub Pages depuis la branche `main`. Chaque `git push` met [vorakis.com](https://vorakis.com) à jour en une ou deux minutes.
+Le jeu est hébergé sur Netlify (projet `orakis`). On y envoie seulement `index.html`, `assets/`, `src/` et `styles/`. Un `git push` ne met donc pas le jeu à jour.
+
+La branche `main` est encore servie par GitHub Pages sur vorakis.com : `index.html` y renvoie vers la nouvelle adresse.
 
 ## Crédits
 

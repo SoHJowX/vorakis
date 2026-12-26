@@ -11,8 +11,8 @@ export const mentions = [
   },
   {
     titre: 'L’hébergeur',
-    texte: 'Le site est hébergé par GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis). Pour des raisons de sécurité, GitHub garde l’adresse IP des visiteurs.',
-    liens: [{ nom: 'Confidentialité chez GitHub', adresse: 'https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement' }],
+    texte: 'Le site est hébergé par Netlify (Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis). Comme tout hébergeur, Netlify reçoit l’adresse IP des visiteurs.',
+    liens: [{ nom: 'Confidentialité chez Netlify', adresse: 'https://www.netlify.com/privacy/' }],
   },
   {
     titre: 'Vrai ou inventé',

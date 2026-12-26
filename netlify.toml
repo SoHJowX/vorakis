@@ -1,0 +1,4 @@
+# Le jeu n'a pas d'étape de construction : Netlify sert le dossier tel quel.
+[build]
+  publish = "."
+  command = ""
