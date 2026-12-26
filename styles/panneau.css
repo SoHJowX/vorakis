@@ -4,7 +4,7 @@
   position: relative;
   z-index: 5;
   min-height: 35svh;
-  padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+  padding: 14px 16px calc(16px + env(safe-area-inset-bottom) + var(--etiquette));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -345,7 +345,7 @@
 @media (min-aspect-ratio: 1/1) {
   #panneau {
     min-height: 31svh;
-    padding: 8px 24px calc(16px + env(safe-area-inset-bottom));
+    padding: 8px 24px calc(16px + env(safe-area-inset-bottom) + var(--etiquette));
     gap: 10px;
   }
 
@@ -363,7 +363,7 @@
   #panneau {
     min-height: 34svh;
     gap: 6px;
-    padding-bottom: 9px;
+    padding-bottom: calc(9px + var(--etiquette));
   }
 
   #panneau::before {

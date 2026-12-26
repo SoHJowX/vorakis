@@ -6,7 +6,8 @@
   grid-template-rows: auto minmax(0, 1fr) auto;
   justify-items: center;
   gap: 8px;
-  padding: calc(50px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+  padding: calc(50px + env(safe-area-inset-top)) 18px
+    calc(18px + env(safe-area-inset-bottom) + var(--etiquette));
 }
 
 #accueil > * {

@@ -24,6 +24,12 @@
   --encre: #2a1536;
   --terne: #4a3163;
   --texte-courant: 400 16px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --etiquette: 0px;
+}
+
+/* Netlify affiche son étiquette en bas à droite : on lui laisse la place, sous les boutons. */
+body:has(#nl-badge-frame) {
+  --etiquette: 50px;
 }
 
 * {

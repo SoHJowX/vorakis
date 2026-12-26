@@ -105,7 +105,7 @@
 .commandes {
   position: absolute;
   right: 14px;
-  bottom: calc(16px + env(safe-area-inset-bottom));
+  bottom: calc(16px + env(safe-area-inset-bottom) + var(--etiquette));
   display: flex;
   gap: 10px;
   z-index: 2;
@@ -132,7 +132,7 @@
 
 .ouverture .lancer {
   top: auto;
-  bottom: calc(92px + env(safe-area-inset-bottom));
+  bottom: calc(92px + env(safe-area-inset-bottom) + var(--etiquette));
   translate: -50% 0;
 }
 
